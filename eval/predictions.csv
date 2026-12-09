@@ -1,0 +1,86 @@
+job,skill,category,app_status
+1,5 years of data and business analysis experience,must_have,missing
+1,Data Visualization,must_have,matched
+1,Finance and accounting knowledge,nice_to_have,missing
+1,Microsoft Excel,must_have,matched
+1,Microsoft SQL Server,must_have,partial
+1,SQL,must_have,matched
+2,Alteryx,must_have,partial
+2,Alteryx,must_have,missing
+2,Analytical,must_have,matched
+2,Data Visualization,must_have,matched
+2,Problem Solving,must_have,matched
+2,Tableau,must_have,partial
+2,Tableau,must_have,missing
+2,US Work Authorization (Right to work in the US),must_have,missing
+3,Analytical skills,must_have,matched
+3,Communication skills,must_have,partial
+3,Confluence,nice_to_have,missing
+3,Financial services industry experience,must_have,missing
+3,Jira,nice_to_have,missing
+3,Microsoft Excel,nice_to_have,matched
+3,SDLC process,must_have,missing
+3,SQL,must_have,matched
+3,Systems experience,must_have,partial
+4,"2 years of experience in financial data analysis, reporting, or related fields",must_have,missing
+4,Bachelors degree,must_have,matched
+4,Excel,must_have,matched
+4,Experience in financial data analysis or reporting,must_have,partial
+4,"Knowledge of federal, state, and local affordable housing programs",nice_to_have,missing
+4,Loan delinquency monitoring experience,must_have,missing
+4,Power BI,must_have,matched
+4,Python,nice_to_have,matched
+4,SQL,must_have,matched
+5,API integrations,must_have,missing
+5,Attention to Detail,must_have,matched
+5,Client facing role / Stakeholder communication,must_have,partial
+5,Data warehousing technologies,nice_to_have,missing
+5,Excel,nice_to_have,matched
+5,Process analysis and requirements gathering,must_have,partial
+5,SQL,must_have,matched
+5,Visio,nice_to_have,missing
+5,"Web analytics platforms (Google, Adobe)",nice_to_have,missing
+6,Agile Methodologies,nice_to_have,partial
+6,Communication,must_have,matched
+6,Data Governance and Compliance,must_have,missing
+6,Data Modeling Techniques,nice_to_have,matched
+6,Databricks,must_have,missing
+6,Insurance Industry Experience,must_have,missing
+6,Python,must_have,matched
+6,Requirements Gathering & Stakeholder Management,must_have,missing
+6,SQL,must_have,matched
+6,Tableau / Power BI,nice_to_have,partial
+7,Business intelligence solutions,nice_to_have,partial
+7,Data analysis,must_have,matched
+7,Data extraction,must_have,matched
+7,Instructor development certification,nice_to_have,missing
+7,"Law enforcement systems experience (SJS, Nicherms, or Portal)",must_have,missing
+7,Permanent service in a SG12 position or 6 years of experience,must_have,missing
+7,SQL,must_have,matched
+7,User acceptance testing (UAT),must_have,missing
+8,5 years of experience in a business and/or product analytics role,must_have,missing
+8,Communication,must_have,partial
+8,Experience working with business partners from product development,must_have,missing
+8,Looker,nice_to_have,missing
+8,Power BI,nice_to_have,matched
+8,Python,must_have,matched
+8,SQL,must_have,matched
+9,"Box, Asana, Confluence experience",nice_to_have,missing
+9,Communication,must_have,matched
+9,Data Analysis,must_have,matched
+9,Excel,must_have,matched
+9,Finance / Investment Knowledge,nice_to_have,partial
+9,"Financial-legal document review (LPA, offering memorandums, balance sheets)",must_have,missing
+9,"Investment data calculation methodologies (TWR, IRR, modified dietz)",must_have,missing
+9,Problem-Solving,must_have,matched
+9,Process Improvement,must_have,partial
+9,SQL,must_have,matched
+10,Adaptability,must_have,partial
+10,Communication,must_have,partial
+10,Data analysis,nice_to_have,matched
+10,Graduation date,must_have,matched
+10,Hospitality or hotel administration degree,must_have,missing
+10,Leadership skills,must_have,matched
+10,Undergraduate degree,must_have,matched
+10,US citizenship or permanent residency,must_have,missing
+10,Willingness to work onboard a ship for up to 3 months,must_have,missing

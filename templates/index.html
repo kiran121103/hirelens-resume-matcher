@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireLens</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0f1115; color: #e8eaed; padding: 24px 16px; }
+    .wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    h1 { margin: 0; font-size: 1.6rem; } h1 span { color: #4f9cff; }
+    p.sub { margin: 4px 0 0; color: #9aa0a6; font-size: .92rem; }
+    .card { background: #171a21; border: 1px solid #262b36; border-radius: 12px; padding: 16px; }
+    label { display: block; font-size: .85rem; color: #9aa0a6; margin-bottom: 6px; }
+    textarea, input[type=file] { width: 100%; background: #0f1115; color: inherit;
+      border: 1px solid #262b36; border-radius: 8px; padding: 10px; font: inherit; }
+    textarea { min-height: 170px; resize: vertical; }
+    textarea:focus { outline: 2px solid #4f9cff; }
+    .row { display: grid; gap: 14px; }
+    button { padding: 12px 20px; border: 0; border-radius: 10px; background: #4f9cff;
+      color: #06101f; font-weight: 700; font-size: 1rem; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .error { background: #4a1f24; color: #ffb4ab; border-radius: 10px; padding: 12px 14px; }
+    .hidden { display: none; }
+    .score { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .score .num { font-size: 3rem; font-weight: 800; line-height: 1; }
+    .bar { flex: 1; min-width: 200px; height: 14px; background: #262b36; border-radius: 99px; overflow: hidden; }
+    .bar > div { height: 100%; background: #4f9cff; width: 0; transition: width .6s; }
+    h2 { font-size: 1.05rem; margin: 0 0 10px; }
+    .skill { padding: 10px 0; border-top: 1px solid #262b36; }
+    .skill:first-of-type { border-top: 0; }
+    .skill .name { font-weight: 600; }
+    .tag { display: inline-block; font-size: .7rem; padding: 2px 8px; border-radius: 99px;
+      margin-left: 8px; background: #262b36; color: #9aa0a6; vertical-align: middle; }
+    .tag.must { background: #3a2f12; color: #ffd479; }
+    .ev { margin-top: 4px; font-size: .85rem; color: #9aa0a6; font-style: italic; }
+    .matched h2 { color: #6fdc8c; } .partial h2 { color: #ffd479; } .missing h2 { color: #ff8a80; }
+    ul { margin: 0; padding-left: 20px; line-height: 1.6; }
+    .note { font-size: .78rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <h1><span>Hire</span>Lens</h1>
+      <p class="sub">Resume-to-job matching with evidence-backed skill-gap insights.</p>
+    </div>
+
+    <form id="form" class="card row">
+      <div>
+        <label for="resume">Your resume (PDF, max 5 MB)</label>
+        <input id="resume" name="resume" type="file" accept="application/pdf" required>
+      </div>
+      <div>
+        <label for="jd">Job description</label>
+        <textarea id="jd" name="job_description" placeholder="Paste the full job description here..." required minlength="50" maxlength="8000"></textarea>
+      </div>
+      <button id="go" type="submit">Analyse match</button>
+      <div class="note">This app does not store your resume. Its text is sent to Google's Gemini API for analysis, so please don't upload sensitive personal information.</div>
+    </form>
+
+    <div id="error" class="error hidden" role="alert"></div>
+
+    <div id="results" class="hidden" style="display:none; flex-direction:column; gap:16px;">
+      <div class="card">
+        <div id="title" class="sub"></div>
+        <div class="score">
+          <div class="num"><span id="score">0</span><span style="font-size:1.2rem;color:#9aa0a6">/100</span></div>
+          <div class="bar"><div id="barfill"></div></div>
+        </div>
+      </div>
+      <div class="card" id="verdict" style="font-size:1.15rem;font-weight:600"></div>
+      <div class="card matched"><h2>Matched skills</h2><div id="matched"></div></div>
+      <div class="card partial"><h2>Partial matches</h2><div id="partial"></div></div>
+      <div class="card missing"><h2>Missing skills</h2><div id="missing"></div></div>
+      <div class="card"><h2>Recommended changes</h2><ul id="suggestions"></ul></div>
+      <div class="note">Scores are guidance based on the text provided, not a hiring decision.</div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("form");
+    const go = document.getElementById("go");
+    const errBox = document.getElementById("error");
+    const results = document.getElementById("results");
+
+    function renderList(id, items, emptyText) {
+      const box = document.getElementById(id);
+      box.replaceChildren();
+      if (!items.length) {
+        const p = document.createElement("div");
+        p.className = "note";
+        p.textContent = emptyText;
+        box.appendChild(p);
+        return;
+      }
+      items.forEach(it => {
+        const row = document.createElement("div");
+        row.className = "skill";
+        const name = document.createElement("span");
+        name.className = "name";
+        name.textContent = it.skill;                    // textContent => no HTML injection
+        const tag = document.createElement("span");
+        tag.className = "tag" + (it.category === "must_have" ? " must" : "");
+        tag.textContent = it.category === "must_have" ? "must-have" : "nice-to-have";
+        row.append(name, tag);
+        if (it.evidence) {
+          const ev = document.createElement("div");
+          ev.className = "ev";
+          ev.textContent = "“" + it.evidence + "”";
+          row.appendChild(ev);
+        }
+        box.appendChild(row);
+      });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.classList.add("hidden");
+      results.style.display = "none";
+      go.disabled = true;
+      go.textContent = "Analysing... (can take ~20 seconds)";
+
+      try {
+        const res = await fetch("/api/analyze", { method: "POST", body: new FormData(form) });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Something went wrong.");
+
+        document.getElementById("title").textContent = "Role: " + data.job_title;
+        document.getElementById("score").textContent = data.score;
+        document.getElementById("barfill").style.width = data.score + "%";
+        const v = document.getElementById("verdict");
+        v.textContent = data.verdict.text;
+        const colours = { apply: "#1e8e3e", almost: "#b06000", not_yet: "#c5221f" };
+        v.style.color = colours[data.verdict.decision] || "#202124";
+        v.style.borderLeft = "6px solid " + (colours[data.verdict.decision] || "#202124");
+        renderList("matched", data.matched, "No clear matches found.");
+        renderList("partial", data.partial, "None.");
+        renderList("missing", data.missing, "No missing skills. Great match!");
+
+        const ul = document.getElementById("suggestions");
+        ul.replaceChildren();
+        data.suggestions.forEach(s => {
+          const li = document.createElement("li");
+          li.textContent = s;
+          ul.appendChild(li);
+        });
+        results.style.display = "flex";
+        results.scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        errBox.textContent = err.message === "Failed to fetch" ? "Could not reach the server." : err.message;
+        errBox.classList.remove("hidden");
+      } finally {
+        go.disabled = false;
+        go.textContent = "Analyse match";
+      }
+    });
+  </script>
+</body>
+</html>
