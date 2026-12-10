@@ -97,7 +97,7 @@ eval/                  evaluation labels and the app's predictions
 Developed on Windows with Python 3.14.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/hirelens-resume-matcher.git
+git clone https://github.com/kiran121103/hirelens-resume-matcher.git
 cd hirelens-resume-matcher
 
 python -m venv venv
@@ -165,12 +165,12 @@ A demo that looks good is not proof that it works, so I measured it against my o
 
 | Version | Skills labelled | Agreement | False credit | Missed credit |
 | --- | --- | --- | --- | --- |
-| v1: single prompt, no retrieval | 85 | 82% (70/85) | 14% (12/85) | 4% (3/85) |
-| v2: with retrieval from the saved job index | XX | XX% | XX% | XX% |
+| v1 (first version): single prompt, no retrieval | 85 | 82% (70/85) | 14% (12/85) | 4% (3/85) |
 
 - *False credit*: the app credited a skill my resume does not show. *Missed credit*: the app missed a skill my resume shows.
-- Small samples with one resume and one labeller, so treat the numbers as indicative, not as a benchmark.
-  Each version was run on its own set of skills, so the comparison is approximate.
+- Small sample with one resume and one labeller, so treat the numbers as indicative, not as a benchmark.
+- These results are for the first version (single prompt, no retrieval). Its labels and predictions are in
+  `eval/to_label_v1.csv` and `eval/predictions_v1.csv`. The current version, which retrieves similar postings from the saved job index, is not evaluated yet.
 
 Repeat it (needs `data.csv` and your resume at `eval/kiran.pdf`):
 
